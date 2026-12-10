@@ -874,6 +874,15 @@ public class ZEDManager : MonoBehaviour
     public bool enableFillMode = false;
 
     /// <summary>
+    /// Defines if saturated pixels (luminance>=255) must be removed from depth map estimation.
+    /// If disabled, overexposed parts of the image will retain their estimated depth values. If enabled, saturated pixels will have their depth set to NaN.
+    /// It's recommended to set this to true to avoid false detections.
+    /// </summary>
+    [HideInInspector]
+    [SerializeField]
+    public bool removeSaturatedAreas = true;
+
+    /// <summary>
     /// Whether to enable the new color/gamma curve added to the ZED SDK in v3.0. Exposes more detail in darker regions
     /// and removes a slight red bias.
     /// </summary>
@@ -2520,7 +2529,7 @@ public class ZEDManager : MonoBehaviour
         runtimeParameters.enableDepth = true;
         runtimeParameters.confidenceThreshold = confidenceThreshold;
         runtimeParameters.textureConfidenceThreshold = textureConfidenceThreshold;
-        runtimeParameters.removeSaturatedAreas = true;
+        runtimeParameters.removeSaturatedAreas = removeSaturatedAreas;
         //Don't change this reference frame. If we need normals in the world frame, better to do the conversion ourselves.
         runtimeParameters.measure3DReferenceFrame = sl.REFERENCE_FRAME.CAMERA;
 
