@@ -178,6 +178,7 @@ public class ZEDCameraEditor : Editor
     private SerializedProperty dontdestroyonload;
     private SerializedProperty enableImageEnhancementProperty;
     private SerializedProperty enableFillModeProperty;
+    private SerializedProperty removeSaturatedAreasProperty;
     SerializedProperty setIMUPrior;
     SerializedProperty allowPassThroughProperty;
     SerializedProperty greyskybox;
@@ -364,6 +365,7 @@ public class ZEDCameraEditor : Editor
         setIMUPrior = serializedObject.FindProperty("setIMUPriorInAR");
         enableImageEnhancementProperty = serializedObject.FindProperty("enableImageEnhancement");
         enableFillModeProperty = serializedObject.FindProperty("enableFillMode");
+        removeSaturatedAreasProperty = serializedObject.FindProperty("removeSaturatedAreas");
         opencvCalibFilePath = serializedObject.FindProperty("opencvCalibFile");
         openTimeoutSecProperty = serializedObject.FindProperty("openTimeoutSec");
         asyncGrabCameraRecoveryProperty = serializedObject.FindProperty("asyncGrabCameraRecovery");
@@ -1219,6 +1221,9 @@ public class ZEDCameraEditor : Editor
 
             GUIContent enableFillModeLabel = new GUIContent("Enable Fill Mode", "Defines if the depth map should be completed or not, similar to the removed SENSING_MODE::FILL.");
             enableFillModeProperty.boolValue = EditorGUILayout.Toggle(enableFillModeLabel, enableFillModeProperty.boolValue);
+
+            GUIContent removeSaturatedAreasLabel = new GUIContent("Remove Saturated Areas", "Defines if the saturated area (luminance>=255) must be removed from depth map estimation. Enabling this is recommended to avoid false detections.");
+            removeSaturatedAreasProperty.boolValue = EditorGUILayout.Toggle(removeSaturatedAreasLabel, removeSaturatedAreasProperty.boolValue);
 
             //Enable image enhancement toggle
             EditorGUI.BeginDisabledGroup(Application.isPlaying);
